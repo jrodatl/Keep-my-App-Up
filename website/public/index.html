@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Keep My App Up</title>
+<meta name="description" content="Hosting, bug fixes and customer support for apps built with Lovable, Bolt, Replit, v0, Base44, Claude, ChatGPT, Cursor, Windsurf and similar AI tools. One monthly plan from $49. Start with a free fit screen.">
+<link rel="canonical" href="https://keepmyappup.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keepmyappup.com/">
+<meta property="og:title" content="Keep My App Up: you built the app, we keep it up">
+<meta property="og:description" content="Hosting, bug fixes and customer support for AI-built apps, in one monthly plan.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2d4fe0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a "launch control" page. A live status board anchors the hero, then the page walks from problem to plan to price. */
+:root {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-2: #e8ecf4;
+  --ink: #111a2e;
+  --muted: #55607a;
+  --line: #d4dae6;
+  --accent: #2d4fe0;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3e8fd;
+  --live: #0d7350;
+  --live-soft: #dcf2e8;
+  --warn: #b25e00;
+  --band: #111a2e;
+  --band-ink: #f2f4f8;
+  --band-muted: #a9b3cc;
+  --band-accent: #9aacff;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 14px;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1220; --surface: #141c2f; --surface-2: #1b2540; --ink: #edf0f7; --muted: #9aa5c0;
+    --line: #2a3554; --accent: #7d95ff; --accent-ink: #0c1220; --accent-soft: #1f2a52;
+    --live: #4fd19c; --live-soft: #123628; --warn: #f0a447;
+    --band: #18223a; --band-ink: #edf0f7; --band-muted: #a9b3cc;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1220; --surface: #141c2f; --surface-2: #1b2540; --ink: #edf0f7; --muted: #9aa5c0;
+  --line: #2a3554; --accent: #7d95ff; --accent-ink: #0c1220; --accent-soft: #1f2a52;
+  --live: #4fd19c; --live-soft: #123628; --warn: #f0a447;
+  --band: #18223a; --band-ink: #edf0f7; --band-muted: #a9b3cc;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.3rem); font-weight: 800; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500;
+}
+.lede { font-size: 1.2rem; color: var(--muted); max-width: 58ch; }
+section { padding-block: clamp(56px, 9vw, 104px); }
+.section-head { display: grid; gap: 14px; max-width: 760px; margin-bottom: 44px; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 1rem/1 var(--font-body); padding: 16px 22px; border-radius: 999px;
+  text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease;
+  text-align: center;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.how-to-book { font-size: 0.9rem; color: var(--muted); }
+
+/* Nav */
+.nav { padding-block: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px var(--live-soft); }
+.nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.nav-links a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.nav-links a:not(.btn):hover { color: var(--accent); }
+.nav .btn { padding: 12px 18px; font-size: 0.95rem; }
+@media (max-width: 640px) { .nav-links a.nav-optional { display: none; } .nav-links { gap: 14px; } }
+
+/* Hero */
+.hero { padding-block: clamp(32px, 6vw, 72px) clamp(56px, 8vw, 96px); }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+.hero-copy { display: grid; gap: 24px; min-width: 0; }
+.hero-copy h1 em { font-style: normal; color: var(--accent); }
+.status {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+  display: grid; gap: 14px; box-shadow: 0 24px 60px -30px rgba(17, 26, 46, 0.35); min-width: 0;
+}
+.status-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.status-name { font-weight: 600; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 0.74rem;
+  padding: 5px 10px; border-radius: 999px; background: var(--live-soft); color: var(--live); font-weight: 500;
+}
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: blink 2.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+.status-rows { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.status-row {
+  display: flex; justify-content: space-between; gap: 12px; padding-block: 11px; border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.status-row span:first-child { color: var(--muted); }
+.status-row span:last-child { font-family: var(--font-mono); font-size: 0.86rem; text-align: right; font-variant-numeric: tabular-nums; }
+.status-foot { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.ok { color: var(--live); }
+
+.builders { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; color: var(--muted); font-size: 0.95rem; }
+.chip { font-family: var(--font-mono); font-size: 0.82rem; padding: 6px 12px; border-radius: 8px; background: var(--surface-2); color: var(--ink); }
+
+/* Pain */
+.pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pain {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+  display: grid; gap: 12px; align-content: start; min-width: 0;
+}
+.pain-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--warn); letter-spacing: 0.06em; text-transform: uppercase; }
+.pain p { color: var(--muted); }
+
+/* One plan */
+.band { background: var(--band); color: var(--band-ink); }
+.band .eyebrow { color: var(--band-accent); }
+.band .lede { color: var(--band-muted); }
+.juggle { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: center; }
+.juggle-col { display: grid; gap: 10px; min-width: 0; }
+.juggle-col h3 { font-size: 1.05rem; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--band-muted); }
+.juggle-item {
+  border: 1px dashed rgba(169, 179, 204, 0.45); border-radius: 10px; padding: 12px 16px; color: var(--band-muted);
+  display: flex; justify-content: space-between; gap: 12px;
+}
+.juggle-item s { text-decoration-thickness: 1px; }
+.arrow { font-family: var(--font-display); font-size: 2.4rem; color: var(--accent); }
+.one {
+  border: 2px solid var(--accent); border-radius: 16px; padding: 26px; display: grid; gap: 12px;
+}
+.one strong { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; }
+.one ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.one li { display: flex; gap: 10px; }
+.one li::before { content: "✓"; color: var(--live); font-weight: 700; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.step { display: grid; gap: 12px; align-content: start; padding-top: 22px; border-top: 3px solid var(--ink); min-width: 0; }
+.step-num { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); }
+.step p { color: var(--muted); }
+.step-time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink); background: var(--surface-2); padding: 4px 10px; border-radius: 6px; justify-self: start; }
+
+/* Free fit screen offer */
+.glc {
+  background: var(--accent-soft); border-radius: 24px; padding: clamp(28px, 5vw, 56px);
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 56px); align-items: center;
+}
+.glc-copy { display: grid; gap: 18px; min-width: 0; }
+.glc-card { background: var(--surface); border-radius: 18px; padding: 28px; display: grid; gap: 18px; border: 1px solid var(--line); min-width: 0; }
+.price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price b { font-family: var(--font-display); font-size: 3.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.price span { color: var(--muted); }
+.checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.checklist li { display: flex; gap: 10px; }
+.checklist li::before { content: "✓"; color: var(--live); font-weight: 700; flex: none; }
+
+/* Plans */
+.plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; }
+.plan {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px;
+  display: flex; flex-direction: column; gap: 20px; min-width: 0;
+}
+.plan.featured { border: 2px solid var(--accent); }
+.plan-fit { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); min-height: 2.4em; }
+.plan.featured .plan-fit { color: var(--accent); }
+.plan .price b { font-size: 2.7rem; }
+.plan .checklist { flex: 1; align-content: start; }
+.plan .checklist li { font-size: 0.97rem; }
+.sla { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.sla div { display: flex; justify-content: space-between; gap: 12px; padding-block: 9px; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
+.sla div span:first-child { color: var(--muted); }
+.sla div span:last-child { text-align: right; font-weight: 600; }
+.plan .btn { width: 100%; }
+.plans-note { margin-top: 22px; color: var(--muted); font-size: 0.92rem; max-width: 70ch; }
+
+/* Compare */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 680px; }
+th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.95rem; vertical-align: top; }
+thead th { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+thead th.us { color: var(--accent); }
+tbody th { font-weight: 600; }
+td.us { background: var(--accent-soft); font-weight: 600; }
+tr:last-child th, tr:last-child td { border-bottom: none; }
+.yes { color: var(--live); font-weight: 600; }
+.partial { color: var(--warn); }
+.no { color: var(--muted); }
+
+/* FAQ */
+.faq { display: grid; gap: 12px; max-width: 820px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 22px; }
+summary {
+  cursor: pointer; list-style: none; font-weight: 600; font-size: 1.05rem; padding-block: 16px;
+  display: flex; justify-content: space-between; gap: 16px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--font-mono); color: var(--accent); font-size: 1.2rem; line-height: 1; }
+details[open] summary::after { content: "\2212"; }
+details p { color: var(--muted); padding-bottom: 18px; max-width: 68ch; }
+
+/* Final CTA and contact */
+.final-inner { display: grid; gap: 22px; max-width: 760px; }
+.final .how-to-book { color: var(--band-muted); }
+.contact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.contact-item { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.contact-item .eyebrow { color: var(--muted); }
+.contact-item a, .contact-item span { font-weight: 600; overflow-wrap: anywhere; }
+.contact-item a { color: var(--ink); text-decoration: none; }
+.contact-item a:hover { color: var(--accent); }
+footer { padding-block: 32px; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .hero-grid, .glc { grid-template-columns: 1fr; }
+  .pain-grid, .steps { grid-template-columns: 1fr; }
+  .juggle { grid-template-columns: 1fr; }
+  .arrow { transform: rotate(90deg); justify-self: center; }
+  .plan-fit { min-height: 0; }
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .plans { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .btn-row .btn { width: 100%; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="brand" href="#top" id="top"><span class="brand-dot" aria-hidden="true"></span>Keep My App Up</a>
+  <nav class="nav-links" aria-label="Main">
+    <a class="nav-optional" href="#how">How it works</a>
+    <a href="#plans">Plans</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="#fit-screen">Get my free fit screen</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Hosting, fixes and customer support for AI-built apps</p>
+          <h1>You built the app. <em>We keep it up.</em></h1>
+          <p class="lede">One monthly plan covers your hosting, and as you grow, your bug fixes and your customer inbox too. Our AI watches your app around the clock and answers first (it never sleeps, so you can), and a real person approves every move it makes. You spend your time growing the business you built it for.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#fit-screen">Start with a free fit screen</a>
+            <a class="btn btn-ghost" href="#plans">See monthly plans</a>
+          </div>
+        </div>
+        <aside class="status" aria-label="Example of what a client sees each day">
+          <div class="status-top">
+            <span class="status-name">bookings.yourapp.com</span>
+            <span class="pill">Live</span>
+          </div>
+          <div class="status-rows">
+            <div class="status-row"><span>Uptime check</span><span class="ok">Every minute</span></div>
+            <div class="status-row"><span>Last backup</span><span>Today, 2:00 AM</span></div>
+            <div class="status-row"><span>Errors caught this week</span><span>3 fixed</span></div>
+            <div class="status-row"><span>Customer emails answered</span><span>12 of 12</span></div>
+            <div class="status-row"><span>Security scan</span><span class="ok">Passed</span></div>
+          </div>
+          <p class="status-foot">Example dashboard. Sample numbers, not a real client.</p>
+        </aside>
+      </div>
+      <div class="builders">
+        <span>Made for apps built with</span>
+        <span class="chip">Lovable</span><span class="chip">Bolt</span><span class="chip">Replit</span><span class="chip">v0</span><span class="chip">Base44</span><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Cursor</span><span class="chip">Windsurf</span>
+        <span>and similar AI tools.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The part nobody warns you about</p>
+        <h2>Building the app was the easy part.</h2>
+        <p class="lede">AI tools got you to a working app in days. Then real customers showed up, and so did three new jobs you never signed up for.</p>
+      </div>
+      <div class="pain-grid">
+        <article class="pain">
+          <span class="pain-tag">Hosting</span>
+          <h3>Where does this thing actually live?</h3>
+          <p>Domains, databases, backups and security settings. One wrong click and your app goes dark while customers are using it.</p>
+        </article>
+        <article class="pain">
+          <span class="pain-tag">Bugs</span>
+          <h3>Every fix seems to break something else.</h3>
+          <p>You ask the AI to fix one bug, it changes five other things, and your credits disappear. You need someone who can read the code and fix it properly.</p>
+        </article>
+        <article class="pain">
+          <span class="pain-tag">Customers</span>
+          <h3>Your inbox is now a help desk.</h3>
+          <p>Login problems, billing questions, "how do I" emails. Every one of them pulls you away from selling, building and planning.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="one-plan">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">We're up when you're down</p>
+        <h2>One plan. One team. One monthly price.</h2>
+        <p class="lede">Most creators stitch together a hosting account, a freelancer they hope answers, and their own late nights. Leave the late nights to us. We replace the whole patchwork with a single plan and a team that already knows your app.</p>
+      </div>
+      <div class="juggle">
+        <div class="juggle-col">
+          <h3>What you juggle today</h3>
+          <div class="juggle-item"><s>A hosting account you set up once</s></div>
+          <div class="juggle-item"><s>A freelancer for each emergency</s></div>
+          <div class="juggle-item"><s>AI credits spent chasing bugs</s></div>
+          <div class="juggle-item"><s>You, answering every customer</s></div>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="one">
+          <strong>One Keep My App Up plan</strong>
+          <ul>
+            <li>Hosting, backups and security, handled</li>
+            <li>Fix hours included, or help as you go</li>
+            <li>Your customer inbox answered for you (Grow and Scale)</li>
+            <li>A plain-language report every month (Keep It Running and up)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From "it works on my screen" to fully cared for in three steps.</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">Step 1</span>
+          <h3>Free fit screen</h3>
+          <p>Our AI checks your app for security and stability, and a real person reviews what it finds. Need fixes? Fix them yourself with our plain-English list, or let us fix them for one flat price.</p>
+          <span class="step-time">Results within 48 hours, weekends excluded</span>
+        </article>
+        <article class="step">
+          <span class="step-num">Step 2</span>
+          <h3>Move in</h3>
+          <p>Live as fast as you are. Pick a plan and we move your app onto reliable hosting with daily backups, uptime alerts and error tracking switched on. Setup is $49 on Just Keep It Up and free on every plan from $199.</p>
+          <span class="step-time">Most apps move in within 1 to 3 days</span>
+        </article>
+        <article class="step">
+          <span class="step-num">Step 3</span>
+          <h3>We keep it up</h3>
+          <p>We watch your app, fix what breaks, answer your customers and send you a monthly report. You get back to growing (and sleeping).</p>
+          <span class="step-time">Every day, every month</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fit-screen">
+    <div class="wrap">
+      <div class="glc">
+        <div class="glc-copy">
+          <p class="eyebrow">Start here, before anything goes down</p>
+          <h2>The free fit screen</h2>
+          <p class="lede">Before you trust real customers and real payments to your app, find out exactly where it stands. It costs nothing, you get a straight answer, and you pick how anything gets fixed. Think of it as a free checkup before your app's big night out: we give it a once-over, never a runaround.</p>
+          <p>It is the best first step whether you are about to launch or already live and nervous about what is under the hood.</p>
+        </div>
+        <div class="glc-card">
+          <div class="price"><b>$0</b><span>free fit screen</span></div>
+          <ul class="checklist">
+            <li>Security and stability check of your app, run by AI and reviewed by a real person</li>
+            <li>Plain-language results you can actually read</li>
+            <li>Needs work? Pick your path: a fix-it-yourself list with a ready-to-paste Lovable or Bolt prompt for each item, or one fixed price for us to fix it all</li>
+            <li>We fix nothing until you approve the price</li>
+            <li>Results within 48 hours (the clock pauses on weekends, your app does not)</li>
+            <li>A short call to pick the right plan, if you want one</li>
+          </ul>
+          <div class="sla">
+            <div><span>Setup on Just Keep It Up</span><span>$49 one time</span></div>
+            <div><span>Setup on Keep It Running, Grow or Scale</span><span>Free</span></div>
+          </div>
+          <a class="btn btn-primary" href="mailto:support@keepmyappup.com?subject=Free%20fit%20screen%20request">Get my free fit screen</a>
+          <p class="how-to-book">Email <b>support@keepmyappup.com</b> or call <b>877-467-4737</b> and we will start your fit screen. We answer Monday to Friday, 8 AM to 7 PM Eastern.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Monthly plans</p>
+        <h2>Pick how much help you need.</h2>
+        <p class="lede">Every plan includes hosting, daily backups and uptime alerts. Add engineer hours and customer support as you grow, and move up when your customers do. On every plan, AI prepares small routine fixes and a person approves each one.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div>
+            <p class="plan-fit">For apps that just need to stay up</p>
+            <h3>Just Keep It Up</h3>
+          </div>
+          <div class="price"><b>$49</b><span>a month</span></div>
+          <ul class="checklist">
+            <li>Hosting and daily backups</li>
+            <li>Uptime alerts, so we know first</li>
+            <li>Help when you need it, $125 an hour in 30 minute blocks</li>
+            <li>Or a $99 "fix one thing" ticket</li>
+          </ul>
+          <div class="sla">
+            <div><span>Setup</span><span>$49 one time</span></div>
+            <div><span>Fix hours included</span><span>None, pay as you go</span></div>
+            <div><span>Best for</span><span>Side projects and early apps</span></div>
+          </div>
+          <a class="btn btn-ghost" href="mailto:support@keepmyappup.com?subject=Just%20Keep%20It%20Up%20plan">Choose Just Keep It Up</a>
+        </article>
+
+        <article class="plan">
+          <div>
+            <p class="plan-fit">For apps just getting started</p>
+            <h3>Keep It Running</h3>
+          </div>
+          <div class="price"><b>$199</b><span>a month</span></div>
+          <ul class="checklist">
+            <li>Hosting and daily backups</li>
+            <li>Uptime and error alerts</li>
+            <li>Monthly security scan</li>
+            <li>Monthly plain-language report</li>
+            <li>1 engineer hour of fixes each month</li>
+          </ul>
+          <div class="sla">
+            <div><span>Setup</span><span>Free</span></div>
+            <div><span>Normal request</span><span>Next business day</span></div>
+            <div><span>App down</span><span>Within 4 business hours</span></div>
+          </div>
+          <a class="btn btn-ghost" href="mailto:support@keepmyappup.com?subject=Keep%20It%20Running%20plan">Choose Keep It Running</a>
+        </article>
+
+        <article class="plan featured">
+          <div>
+            <p class="plan-fit">For busy owners with 10+ customers</p>
+            <h3>Grow</h3>
+          </div>
+          <div class="price"><b>$599</b><span>a month</span></div>
+          <ul class="checklist">
+            <li>Everything in Keep It Running</li>
+            <li>We answer your customer inbox, up to 50 conversations a month</li>
+            <li>3 engineer hours of fixes each month</li>
+            <li>Unused fix hours roll over for up to 3 months</li>
+          </ul>
+          <div class="sla">
+            <div><span>Setup</span><span>Free</span></div>
+            <div><span>Normal request</span><span>Same business day</span></div>
+            <div><span>App down</span><span>Within 2 hours, 7 AM to 11 PM ET, every day</span></div>
+          </div>
+          <a class="btn btn-primary" href="mailto:support@keepmyappup.com?subject=Grow%20plan">Choose Grow</a>
+        </article>
+
+        <article class="plan">
+          <div>
+            <p class="plan-fit">For apps your business runs on</p>
+            <h3>Scale</h3>
+          </div>
+          <div class="price"><b>$1,499</b><span>a month</span></div>
+          <ul class="checklist">
+            <li>Everything in Grow</li>
+            <li>A bigger inbox, up to 150 conversations a month</li>
+            <li>A monthly review call with our team</li>
+            <li>8 engineer hours of fixes each month</li>
+            <li>Unused fix hours roll over for up to 3 months</li>
+          </ul>
+          <div class="sla">
+            <div><span>Setup</span><span>Free</span></div>
+            <div><span>Normal request</span><span>Within 4 business hours</span></div>
+            <div><span>App down</span><span>Within 1 hour, around the clock</span></div>
+          </div>
+          <a class="btn btn-ghost" href="mailto:support@keepmyappup.com?subject=Scale%20plan">Choose Scale</a>
+        </article>
+      </div>
+      <p class="plans-note">Need more fix time in a busy month? Extra help is $125 an hour in 30 minute blocks, and we quote it before we start, so you always know the price first. Too busy to answer customers yourself? Grow keeps you off the inbox and in front of the screen.</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why Keep My App Up</p>
+        <h2>Others get you up and running. We keep you up.</h2>
+        <p class="lede">App builders, web hosts and rescue agencies each solve part of the problem. None of them hosts your app, fixes it and answers your customers under one monthly plan.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What you need</th>
+              <th scope="col">AI builder plans</th>
+              <th scope="col">Web hosts</th>
+              <th scope="col">Rescue agencies</th>
+              <th scope="col" class="us">Keep My App Up</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Hosting your app</th>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+              <td class="no">Rarely</td>
+              <td class="us">Included</td>
+            </tr>
+            <tr>
+              <th scope="row">A person who fixes bugs</th>
+              <td class="partial">Mostly you and the AI</td>
+              <td class="no">No, you fix it</td>
+              <td class="yes">Yes, per project</td>
+              <td class="us">Engineer hours every month from $199</td>
+            </tr>
+            <tr>
+              <th scope="row">Answers your customers</th>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="us">Yes (Grow and Scale)</td>
+            </tr>
+            <tr>
+              <th scope="row">Watches your app every day</th>
+              <td class="partial">Basic</td>
+              <td class="partial">Tools you set up</td>
+              <td class="no">Only during the project</td>
+              <td class="us">AI around the clock, people approve</td>
+            </tr>
+            <tr>
+              <th scope="row">Pricing</th>
+              <td class="partial">Monthly, support on top tiers</td>
+              <td class="partial">Monthly, self-serve</td>
+              <td class="partial">One-off fees, then they leave</td>
+              <td class="us">Free fit screen, flat monthly plans from $49</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions creators ask</p>
+        <h2>Straight answers.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Do I need to be technical to work with you?</summary>
+          <p>Not at all. That is the whole point. You bring the big ideas, we handle the hard stuff. We explain everything in plain language, and you never have to touch a server, a database or a line of code.</p>
+        </details>
+        <details>
+          <summary>Which AI tools do you support?</summary>
+          <p>Apps built with Lovable, Bolt, Replit, v0, Base44, Claude, ChatGPT, Cursor, Windsurf and similar AI tools. Not sure about yours? The free fit screen tells you exactly where it stands.</p>
+        </details>
+        <details>
+          <summary>What happens in the free fit screen?</summary>
+          <p>Our AI checks your app for security and stability, and a real person reviews every result before it reaches you. You get plain-language results within 48 hours (weekends don't count toward the clock). When you are ready, pick a plan and we move you in. You decide what happens next, and it costs you nothing to find out.</p>
+        </details>
+        <details>
+          <summary>What if my app needs fixes?</summary>
+          <p>You choose. Fix it yourself with our plain-English list, which includes a ready-to-paste prompt for Lovable or Bolt for each item. Or hand it to us for one fixed price covering the whole list, approved by you before we start. Either way, when you are ready to move in, setup is $49 on Just Keep It Up and free from $199.</p>
+        </details>
+        <details>
+          <summary>Some hosts are free. Why pay you?</summary>
+          <p>Free hosting gets your app online. It does not fix your bugs, answer your customers or jump in when your app goes down (around the clock on Scale). That is the part we sell, and the fit screen that starts it is free too. Free hosts keep you online. We keep you up.</p>
+        </details>
+        <details>
+          <summary>How fast can my app go live with you?</summary>
+          <p>Live as fast as you are. Most apps move in within 1 to 3 days, and simple apps can go live the same day. Apps that take payments or hold customer data take a day or two more, because we test everything and an engineer signs off before we flip the switch. Quick is great. Quick and still up is better.</p>
+        </details>
+        <details>
+          <summary>Do you really stay up all night?</summary>
+          <p>Our AI does. It watches every app around the clock and answers first, and a real person approves every action it takes: our US team by day and our Philippines team on late shifts. Real fixes go to US engineers by day and offshore engineers at night. On Scale, if your app goes down, we respond within 1 hour, around the clock. On Grow, we are up from 7 AM to 11 PM Eastern, every day. Somebody has to keep it up, and we would rather it not be you.</p>
+        </details>
+        <details>
+          <summary>What if I need more fixes than my plan includes?</summary>
+          <p>We tell you the price before we start any extra work: $125 an hour in 30 minute blocks, or a $99 ticket to fix one thing. No surprise bills.</p>
+        </details>
+        <details>
+          <summary>What happens to fix hours I don't use?</summary>
+          <p>On Grow and Scale, unused fix hours roll over for up to 3 months. Bank them, let them stack up, and spend them on a bigger upgrade when you are ready to level up.</p>
+        </details>
+        <details>
+          <summary>What if I only need help once in a while?</summary>
+          <p>Start with Just Keep It Up at $49 a month, plus a $49 one-time setup. We keep your app hosted, backed up and watched, and you buy help only when you need it.</p>
+        </details>
+        <details>
+          <summary>What counts as a customer conversation?</summary>
+          <p>One customer question and the back and forth it takes to solve it. Grow covers up to 50 a month and Scale covers up to 150. Busy month? Extra conversations are $99 for each 25.</p>
+        </details>
+        <details>
+          <summary>Who owns my app and my data?</summary>
+          <p>You do. Your data belongs to you, and so does your original app.</p>
+        </details>
+        <details>
+          <summary>Can I change plans or cancel?</summary>
+          <p>Yes. Move up a plan any time and the change starts right away. Moving down starts at your next billing month. There is no long contract: cancel any time and your plan runs to the end of the month you already paid for.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band final" id="start">
+    <div class="wrap">
+      <div class="final-inner">
+        <p class="eyebrow">Ready when you are</p>
+        <h2>Your app is up. Let's keep it that way.</h2>
+        <p class="lede">Start with a free fit screen. Within 48 weekday hours you will know exactly where your app stands, and you pick how anything gets fixed. Setup is $49 on Just Keep It Up and free on every plan from $199.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:support@keepmyappup.com?subject=Free%20fit%20screen%20request">Get my free fit screen</a>
+          <a class="btn btn-ghost" href="#plans" style="color: var(--band-ink); border-color: var(--band-muted);">Compare plans</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Talk to a person</p>
+        <h2>We're easy to reach.</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item"><p class="eyebrow">Email</p><a href="mailto:support@keepmyappup.com">support@keepmyappup.com</a></div>
+        <div class="contact-item"><p class="eyebrow">Phone</p><a href="tel:+18774674737">877-467-4737</a></div>
+        <div class="contact-item"><p class="eyebrow">Hours</p><span>Monday to Friday, 8 AM to 7 PM Eastern</span></div>
+        <div class="contact-item"><p class="eyebrow">Mail</p><span>4290 Bells Ferry Road, Ste 134-2200, Kennesaw, GA 30144</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 GoPiPER, LLC. Keep My App Up is a service of GoPiPER, LLC.</span>
+  <span>Up all night, so you don't have to be.</span>
+</footer>
+
+</body>
+</html>
