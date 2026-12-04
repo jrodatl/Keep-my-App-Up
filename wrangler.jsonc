@@ -1,0 +1,10 @@
+{
+  // Cloudflare Worker that serves the keepmyappup.com website.
+  // Static files only: everything in website/public. No server code runs.
+  "name": "keep-my-app-up",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./website/public",
+    "not_found_handling": "404-page"
+  }
+}
