@@ -5,21 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found | Keep My App Up</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Inter:wght@400;600&display=swap">
 <style>
-:root { --bg: #f2f4f8; --ink: #111a2e; --muted: #55607a; --accent: #2d4fe0; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0c1220; --ink: #edf0f7; --muted: #9aa5c0; --accent: #7d95ff; color-scheme: dark; } }
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 17px/1.6 "Helvetica Neue", Arial, sans-serif; padding: 24px; box-sizing: border-box; }
-main { display: grid; gap: 14px; max-width: 520px; }
-h1 { margin: 0; font-size: 2rem; }
+:root { --bg: #2346ff; --ink: #ffffff; --muted: #d3dbff; --go: #ff5a36; --on-go: #ffffff; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2338c9; --muted: #c6cff7; --go: #ff6b4a; --on-go: #120804; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); font: 17px/1.6 "Inter", "Helvetica Neue", Arial, sans-serif;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 48px 48px; }
+main { display: grid; gap: 18px; max-width: 560px; }
+h1 { margin: 0; font: 700 clamp(2rem, 6vw, 2.8rem)/1.08 "Sora", system-ui, sans-serif; letter-spacing: -0.02em; }
 p { margin: 0; color: var(--muted); }
-a { color: var(--accent); font-weight: 600; }
+a { justify-self: start; display: inline-flex; align-items: center; min-height: 52px; padding: 14px 24px; border-radius: 999px; background: var(--go); color: var(--on-go); font-weight: 600; text-decoration: none; }
+a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main>
   <h1>This page is down. Your app won't be.</h1>
   <p>We couldn't find that page. Head back to the home page to see how we keep AI-built apps up.</p>
-  <p><a href="/">Back to Keep My App Up</a></p>
+  <a href="/">Back to Keep My App Up</a>
 </main>
 </body>
 </html>
